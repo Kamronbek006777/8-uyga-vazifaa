@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Service Detail</title>
+</head>
+
+<body>
+
+
+<a href="{% url 'home' %}">
+    <h1 class="title">Avtomobil Servis Markazi Tizimi</h1>
+</a>
+
+<div class="card">
+    <h2>{{ service.name }}</h2>
+    <p><strong>Description:</strong> {{ service.description }}</p>
+    <p><strong>Price:</strong> {{ service.price }} so'm</p>
+    <p><strong>Duration:</strong> {{ service.duration }} daqiqa</p>
+    <p><strong>Available:</strong> {{ service.is_available }}</p>
+
+    {% if service.category %}
+        <p><strong>Category:</strong> {{ service.category.name }}</p>
+    {% endif %}
+
+    {% if service.mechanic %}
+        <p>
+            <strong>Mechanic:</strong>
+            <a href="{% url 'mechanic_detail' service.mechanic.id %}">
+                {{ service.mechanic.full_name }}
+            </a>
+        </p>
+    {% endif %}
+</div>
+
+
+
+<div class="card">
+    <h2>{{ service.name }}</h2>
+    ...
+    <a class="btn" href="{% url 'update_service' service.pk %}">Update</a>
+    <a class="btn" href="{% url 'delete_service' service.pk %}">Delete</a>
+</div>
+
+<a class="back-btn" href="{% url 'home' %}">⬅ Ortga qaytish</a>
+
+
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<h1>Are you sure you want to delete "{{ mechanic.full_name }}"?</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn">Yes, Delete</button>
+    <a class="back-btn" href="{% url 'mechanic_detail' mechanic.pk %}">Cancel</a>
+</form>

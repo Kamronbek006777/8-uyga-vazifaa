@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Categories</title>
+</head>
+
+<body>
+
+<!-- Home ga qaytish -->
+<a href="{% url 'home' %}">
+    <h1 class="title">Avtomobil Servis Markazi Tizimi</h1>
+</a>
+
+<div class="card">
+
+    <h2>{{ service_category.name }}</h2>
+
+    <p><strong>Category Name:</strong> {{ service_category.name }}</p>
+    <p><strong>Description:</strong> {{ service_category.description }}</p>
+    <a class="btn" href="{% url 'update_category' service_category.pk %}">Update</a>
+    <a class="btn" href="{% url 'delete_category' service_category.pk %}">Delete</a>
+
+</div>
+
+<a class="back-btn" href="{% url 'home' %}">⬅ Ortga qaytish</a>
+
+</body>
+</html>

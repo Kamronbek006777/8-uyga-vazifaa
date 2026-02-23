@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">     
+    <title>Mechanic Detail</title>
+
+</head>
+
+<body>
+
+<!-- Home ga qaytish -->
+<a href="{% url 'home' %}">
+    <h1 class="title">Avtomobil Servis Markazi Tizimi</h1>
+</a>
+
+<div class="card">
+
+    <h2>{{ mechanic.full_name }}</h2>
+
+    {% if mechanic.image %}
+        <img src="{{ mechanic.image.url }}" width="250">
+    {% endif %}
+
+    <p><strong>Experience:</strong> {{ mechanic.experience_year }} yil</p>
+    <p><strong>Phone:</strong> {{ mechanic.phone }}</p>
+    <p><strong>Active:</strong> {{ mechanic.is_active }}</p>
+    <a class="btn" href="{% url 'update_mechanic' mechanic.pk %}">Update</a>
+    <a class="btn" href="{% url 'delete_mechanic' mechanic.pk %}">Delete</a>
+
+</div>
+
+<a class="back-btn" href="{% url 'home' %}">⬅ Ortga qaytish</a>
+
+</body>
+</html>

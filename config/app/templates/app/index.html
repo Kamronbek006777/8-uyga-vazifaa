@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avtomobil Servis Markazi Tizimi</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div><strong>ASM Tizimi</strong></div>
+    <div>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'create_service' %}">Add Service</a>
+        <a href="{% url 'create_category' %}">Add Category</a>
+        <a href="{% url 'create_mechanic' %}">Add Mechanic</a>
+    </div>
+</div>
+
+<!-- Page Title -->
+<h1 class="title">Avtomobil Servis Markazi Tizimi</h1>
+
+<div class="container">
+
+    <!-- Categories -->
+    {% if service_categories %}
+    <h2>Categories</h2>
+    <div class="cards-grid">
+        {% for service_category in service_categories %}
+        <div class="card">
+            <h3><a href="{% url 'service_by_category' service_category.id %}">{{ service_category.name }}</a></h3>
+            <p>{{ service_category.description }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Mechanics -->
+    {% if mechanics %}
+    <h2>Mechanics</h2>
+    <div class="cards-grid">
+        {% for mechanic in mechanics %}
+        <div class="card">
+            <h3><a href="{% url 'mechanic_detail' mechanic.id %}">{{ mechanic.full_name }}</a></h3>
+            {% if mechanic.image %}
+                <img src="{{ mechanic.image.url }}">
+            {% else %}
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsZ0ISv3I7KNS1fTFUrskcynO3hYl2LNGG9iEtbNF6Pw&s">
+            {% endif %}
+            <p><strong>Experience:</strong> {{ mechanic.experience_year }} yil</p>
+            <p><strong>Phone:</strong> {{ mechanic.phone }}</p>
+            <p><strong>Active:</strong> {{ mechanic.is_active }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Services -->
+    {% if services %}
+    <h2>Services</h2>
+    <div class="cards-grid">
+        {% for service in services %}
+        <div class="card">
+            <h3><a href="{% url 'service_detail' service.id %}">{{ service.name }}</a></h3>
+            <p><strong>Description:</strong> {{ service.description }}</p>
+            <p><strong>Price:</strong> {{ service.price }} so'm</p>
+            <p><strong>Duration:</strong> {{ service.duration }} daqiqa</p>
+            <p><strong>Available:</strong> {{ service.is_available }}</p>
+            {% if service.category %}
+                <p><strong>Category:</strong> {{ service.category.name }}</p>
+            {% endif %}
+            {% if service.mechanic %}
+                <p><strong>Mechanic:</strong> <a href="{% url 'mechanic_detail' service.mechanic.id %}">{{ service.mechanic.full_name }}</a></p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</div>
+
+<!-- Footer -->
+<footer>
+    &copy; 2026 Avtomobil Servis Markazi Tizimi. All rights reserved.
+</footer>
+
+</body>
+</html>
